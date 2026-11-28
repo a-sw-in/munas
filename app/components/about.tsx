@@ -127,14 +127,10 @@ export default function About({
           className="wi wi-3 text-white font-bold text-sm"
           style={{ paddingTop: "clamp(1rem, 2vw, 2rem)" }}
         >
-          Tentang Saya :
+          About Me :
         </h3>
         <p className="wi wi-4 text-white/55 text-[13px] leading-[1.5] mb-3 max-w-[400px]">
-          Seorang graphic designer otodidak dan mahasiswa Manajemen yang memandang
-          desain sebagai alat strategis, bukan sekadar estetika. Bagi saya, Branding
-          adalah perpaduan antara desain dan pemasaran. Bagaimana visual membentuk
-          persepsi, menyampaikan nilai, dan mendorong tindakan. Karena itu, Setiap
-          karya yang saya buat selalu menyeimbangkan keindahan dengan tujuan.
+          
         </p>
 
         {/* 2-column: Pengalaman | Pendidikan */}
