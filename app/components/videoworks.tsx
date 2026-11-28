@@ -564,8 +564,10 @@ export default function VideoWorks({
 
       {/* ── Top-Right Circle Mute / Unmute Button (Visible in Minimized View) ── */}
       <div
-        className="fixed top-5 right-5 sm:top-7 sm:right-8 z-30 transition-all duration-300 pointer-events-auto"
+        className="absolute z-30 transition-all duration-300 pointer-events-auto"
         style={{
+          top: "calc(env(safe-area-inset-top, 0px) + 1.25rem)",
+          right: "calc(env(safe-area-inset-right, 0px) + 1.25rem)",
           opacity: isZoomed ? 0 : Math.max(0, 1 - footerProgress * 2.5),
           pointerEvents: isZoomed || footerProgress > 0.05 ? "none" : "auto",
           transform: isZoomed ? "scale(0.8)" : "scale(1)",
