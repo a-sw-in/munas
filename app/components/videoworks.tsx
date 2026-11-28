@@ -979,7 +979,17 @@ export default function VideoWorks({
           <div className="fixed inset-0 z-50 overflow-hidden pointer-events-auto">
             {/* Backdrop: click outside to reverse animation back into the wheel */}
             <div
-              onClick={closeZoom}
+              onClick={() => {
+                if (isMobileViewport && isLargeHovered) {
+                  if (mobileControlsTimerRef.current) {
+                    clearTimeout(mobileControlsTimerRef.current);
+                    mobileControlsTimerRef.current = null;
+                  }
+                  setIsLargeHovered(false);
+                  return;
+                }
+                closeZoom();
+              }}
               className="absolute inset-0 bg-black/85 backdrop-blur-md transition-opacity duration-500 ease-out cursor-pointer"
               style={{
                 opacity: isOpen ? 1 : 0,
