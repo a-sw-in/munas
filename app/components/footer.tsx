@@ -23,7 +23,7 @@ function DesktopFooter() {
         />
 
         {/* Portrait container firmly resting at the bottom */}
-        <div className="relative w-full max-w-[1340px] h-[91svh] flex items-end justify-center">
+        <div className="relative w-[92%] max-w-[1233px] h-[83.7svh] flex items-end justify-center">
           <Image
             src="/assets/foot.png"
             alt="Portrait"
@@ -38,12 +38,19 @@ function DesktopFooter() {
             style={{
               background: `
                 radial-gradient(ellipse 75% 65% at 50% 50%, transparent 45%, rgba(0,0,0,0.5) 75%, #000000 100%),
-                linear-gradient(to right, #000000 0%, transparent 16%, transparent 84%, #000000 100%),
-                linear-gradient(to bottom, #000000 0%, transparent 18%)
+                linear-gradient(to right, #000000 0%, transparent 16%, transparent 84%, #000000 100%)
               `,
             }}
           />
         </div>
+
+        <div
+          className="absolute inset-x-0 top-[10svh] h-[22svh] pointer-events-none"
+          style={{
+            background:
+              "linear-gradient(to bottom, #000000 0%, rgba(0,0,0,0.96) 18%, transparent 100%)",
+          }}
+        />
       </div>
 
       {/* ── TOP NAVIGATION HEADER ── */}
@@ -169,12 +176,12 @@ function MobileFooter() {
         />
 
         {/* Enlarge and anchor the portrait above the mobile footer links */}
-        <div className="absolute bottom-[16svh] left-1/2 w-[min(168vw,58.8rem)] aspect-[1284/726] -translate-x-1/2">
+        <div className="absolute bottom-[16svh] left-1/2 w-[min(184.8vw,64.68rem)] aspect-[1284/726] -translate-x-1/2">
           <Image
             src="/assets/foot.png"
             alt="Portrait"
             fill
-            sizes="(max-width: 700px) 168vw, 940px"
+            sizes="(max-width: 700px) 184.8vw, 1035px"
             className="object-contain object-bottom"
           />
 
