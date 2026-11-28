@@ -181,16 +181,7 @@ function MobileFooter() {
           />
 
           {/* Seamless zero-edge blend on top, bottom, and sides */}
-          <div
-            className="absolute inset-0 z-10 pointer-events-none"
-            style={{
-              background: `
-                radial-gradient(ellipse 75% 65% at 50% 50%, transparent 42%, rgba(0,0,0,0.6) 75%, #000000 100%),
-                linear-gradient(to right, #000000 0%, transparent 16%, transparent 84%, #000000 100%),
-                linear-gradient(to bottom, #000000 0%, transparent 22%, transparent 78%, #000000 100%)
-              `,
-            }}
-          />
+          
         </div>
       </div>
 
