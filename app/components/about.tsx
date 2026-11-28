@@ -220,7 +220,7 @@ Professional pursuits also extend to fashion and modelling, with an emphasis on 
           data-touch-scroll
           className="relative z-20 flex min-h-0 h-[100svh] flex-col justify-start overflow-y-auto overscroll-contain px-6 pt-[clamp(8rem,31dvh,18rem)] pb-6"
         >
-          <div className="w-full" style={{ marginLeft: "0rem", marginBottom: "2rem",    marginTop: "10rem" }} >
+          <div className="w-full" style={{ marginLeft: "0rem", marginBottom: "2rem",    marginTop: "8.5rem" }} >
             {/* Hello I'am */}
             <p className="wi wi-1 text-white/70 text-base font-light mb-0.5 tracking-wide" >
               Hello I&apos;am
