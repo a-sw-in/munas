@@ -112,6 +112,30 @@ export default function VideoWorks({
   const [isLargeHovered, setIsLargeHovered] = useState(false);
   const activeCardRef = useRef<HTMLDivElement | null>(null);
   const zoomedVideoRef = useRef<HTMLVideoElement | null>(null);
+  const mobileControlsTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const showZoomControls = useCallback(() => {
+    setIsLargeHovered(true);
+    if (mobileControlsTimerRef.current) {
+      clearTimeout(mobileControlsTimerRef.current);
+      mobileControlsTimerRef.current = null;
+    }
+    if (isMobileViewport) {
+      mobileControlsTimerRef.current = setTimeout(() => {
+        setIsLargeHovered(false);
+        mobileControlsTimerRef.current = null;
+      }, 3000);
+    }
+  }, [isMobileViewport]);
+
+  useEffect(
+    () => () => {
+      if (mobileControlsTimerRef.current) {
+        clearTimeout(mobileControlsTimerRef.current);
+      }
+    },
+    []
+  );
 
   const updateVideoAspectRatio = useCallback(
     (projectId: string, video: HTMLVideoElement) => {
@@ -149,7 +173,7 @@ export default function VideoWorks({
     if (videoRef.current) {
       videoRef.current.pause();
     }
-    setIsLargeHovered(true);
+    showZoomControls();
     setIsZoomed(true);
     setZoomPhase("opening");
 
@@ -159,10 +183,14 @@ export default function VideoWorks({
         setZoomPhase("open");
       });
     });
-  }, [isZoomed, zoomPhase]);
+  }, [isZoomed, showZoomControls, zoomPhase]);
 
   const closeZoom = useCallback(() => {
     if (!isZoomed || zoomPhase === "closing") return;
+    if (mobileControlsTimerRef.current) {
+      clearTimeout(mobileControlsTimerRef.current);
+      mobileControlsTimerRef.current = null;
+    }
     setIsLargeHovered(false);
     // Capture time and sync back immediately to wheel video
     if (zoomedVideoRef.current && videoRef.current) {
@@ -960,9 +988,18 @@ export default function VideoWorks({
 
             {/* Popped Out Video Container */}
             <div
-              onClick={(e) => e.stopPropagation()}
-              onMouseEnter={() => setIsLargeHovered(true)}
-              onMouseLeave={() => setIsLargeHovered(false)}
+              onClick={(e) => {
+                e.stopPropagation();
+                if (isMobileViewport && zoomPhase === "open") {
+                  showZoomControls();
+                }
+              }}
+              onMouseEnter={() => {
+                if (!isMobileViewport) setIsLargeHovered(true);
+              }}
+              onMouseLeave={() => {
+                if (!isMobileViewport) setIsLargeHovered(false);
+              }}
               className="absolute rounded-2xl overflow-hidden shadow-[0_30px_100px_rgba(0,0,0,0.9),0_0_0_1px_rgba(255,255,255,0.2),0_0_80px_rgba(220,38,38,0.25)] bg-[#0d0e12]"
               style={{
                 top: `${currentTop}px`,
