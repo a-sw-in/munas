@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, useCallback } from "react";
+import Image from "next/image";
 
 import "@/app/globals.css";
 import HeroSection from "./components/home";
@@ -286,6 +287,16 @@ export default function Home() {
 
   return (
     <>
+      <Image
+        src="/assets/foot.png"
+        alt=""
+        width={1284}
+        height={726}
+        preload
+        sizes="(max-width: 700px) 168vw, (max-width: 1023px) 940px, 1340px"
+        className="hidden"
+      />
+
       {/* ── Home (z-10) ── */}
       <div
         ref={homeRef}

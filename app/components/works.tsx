@@ -37,6 +37,7 @@ export default function Work({
   const hasSwiped = useRef(false);
   const lastActionTime = useRef(0);
   const [projects, setProjects] = useState<ImageProject[]>([]);
+  const [imageAspectRatios, setImageAspectRatios] = useState<Record<string, number>>({});
   const [videoProjects, setVideoProjects] = useState<VideoProject[]>([]);
   const [projectsLoading, setProjectsLoading] = useState(true);
   const [projectsError, setProjectsError] = useState<string | null>(null);
@@ -80,16 +81,32 @@ export default function Work({
     };
   }, []);
 
-  // Pre-decode project images on mount to prevent GPU texture upload stalls
+  // Pre-decode project images and measure their aspect ratios for the cards.
   useEffect(() => {
+    let isCurrent = true;
     projects.forEach((p) => {
       if (!p.image) return;
       const img = new window.Image();
+      const updateAspectRatio = () => {
+        if (!isCurrent || !img.naturalWidth || !img.naturalHeight) return;
+        const aspectRatio = img.naturalWidth / img.naturalHeight;
+        setImageAspectRatios((current) =>
+          current[p.id] === aspectRatio
+            ? current
+            : { ...current, [p.id]: aspectRatio }
+        );
+      };
+      img.onload = updateAspectRatio;
       img.src = p.image;
+      if (img.complete) updateAspectRatio();
       if (typeof img.decode === "function") {
-        img.decode().catch(() => {});
+        img.decode().then(updateAspectRatio).catch(() => {});
       }
     });
+
+    return () => {
+      isCurrent = false;
+    };
   }, [projects]);
 
   useEffect(() => {
@@ -377,6 +394,18 @@ export default function Work({
   if (viewport.w < 640) cardW = viewport.w * 0.86;
   else if (viewport.w < 1024) cardW = viewport.w * 0.62;
   const cardH = cardW / 2.2;
+  const maxCardHeight = Math.min(560, viewport.h * 0.65);
+  const getCardDimensions = (project: ImageProject) => {
+    const aspectRatio = imageAspectRatios[project.id] ?? 2.2;
+    const width = Math.min(cardW, maxCardHeight * aspectRatio);
+    return { width, height: width / aspectRatio };
+  };
+  const baseStageHeight =
+    viewport.w < 640 ? 260 : viewport.w < 1024 ? 340 : 380;
+  const stageHeight = projects.reduce(
+    (height, project) => Math.max(height, getCardDimensions(project).height),
+    baseStageHeight
+  );
 
   // Fading of other carousel elements as VideoWorks window expands
   const otherCardsFade = Math.max(0, 1 - expandProgress * 2.5);
@@ -424,6 +453,7 @@ export default function Work({
         <div
           className="relative z-10 w-full h-[260px] sm:h-[340px] lg:h-[380px] flex items-center justify-center"
           style={{
+            height: `${stageHeight}px`,
             perspective: expandProgress > 0 ? "none" : "900px",
             perspectiveOrigin: "50% 50%",
             transformStyle: expandProgress > 0 ? "flat" : "preserve-3d",
@@ -434,8 +464,9 @@ export default function Work({
             const diff = idx - currentPos;
             const absDiff = Math.abs(diff);
 
-            const isVideoWorks = project.id === "video-works";
+            const isVideoWorks = idx === projects.length - 1;
             if (!isVideoWorks && absDiff > 2.2) return null;
+            const cardDimensions = getCardDimensions(project);
 
             const isCenter = absDiff < 0.22;
             const isLeft = diff < -0.15;
@@ -478,7 +509,7 @@ export default function Work({
                 className={`will-change-transform group cursor-pointer ${
                   isExpanding
                     ? ""
-                    : "absolute aspect-[2.2/1] w-[86vw] sm:w-[62vw] lg:w-[48vw] max-w-[560px]"
+                    : "absolute"
                 }`}
                 style={
                   isExpanding
@@ -499,6 +530,8 @@ export default function Work({
                             : "none",
                       }
                     : {
+                        width: `${cardDimensions.width}px`,
+                        height: `${cardDimensions.height}px`,
                         transform: `translate3d(${x}px, 0, ${z}px) rotateY(${rotateY}deg) scale(${scale})`,
                         transformOrigin: isLeft
                           ? "right center"
@@ -543,7 +576,8 @@ export default function Work({
                       }}
                     >
                       <VideoWorks
-                        isExpanded={expandProgress >= 0.99}
+                        isExpanded={isActive && expandProgress >= 0.99}
+                        shouldPreload={isActive}
                         videoProjects={videoProjects}
                         onReturn={() => {
                           goToCard(carouselEnd);

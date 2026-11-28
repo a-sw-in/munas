@@ -260,7 +260,7 @@ export default function About({
             src="/assets/munas.png"
             alt="Munas M K"
             fill
-            sizes="100vw"
+            sizes="(max-width: 1023px) 100vw, 45vw"
             className="object-cover object-[50%_15%] z-10 grayscale"
             priority
           />

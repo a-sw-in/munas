@@ -24,6 +24,7 @@ import type { VideoProject } from "@/app/lib/portfolio-content";
 
 export interface VideoWorksProps {
   isExpanded?: boolean;
+  shouldPreload?: boolean;
   onReturn?: () => void;
   videoProjects: VideoProject[];
 }
@@ -35,8 +36,18 @@ const subscribeToViewport = (onChange: () => void) => {
 const getIsMobileViewport = () => window.innerWidth < 768;
 const getServerIsMobileViewport = () => false;
 
+function getDeclaredAspectRatio(aspect: string): number | null {
+  const match = aspect.match(/(\d+(?:\.\d+)?)\s*:\s*(\d+(?:\.\d+)?)/);
+  if (!match) return null;
+
+  const width = Number(match[1]);
+  const height = Number(match[2]);
+  return width > 0 && height > 0 ? width / height : null;
+}
+
 export default function VideoWorks({
   isExpanded = true,
+  shouldPreload = false,
   onReturn,
   videoProjects,
 }: VideoWorksProps) {
@@ -64,6 +75,7 @@ export default function VideoWorks({
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(true);
+  const [videoAspectRatios, setVideoAspectRatios] = useState<Record<string, number>>({});
   const [progress, setProgress] = useState(0);
   const [videoTime, setVideoTime] = useState("00:00");
   const [isCardHovered, setIsCardHovered] = useState(false);
@@ -100,6 +112,19 @@ export default function VideoWorks({
   const [isLargeHovered, setIsLargeHovered] = useState(false);
   const activeCardRef = useRef<HTMLDivElement | null>(null);
   const zoomedVideoRef = useRef<HTMLVideoElement | null>(null);
+
+  const updateVideoAspectRatio = useCallback(
+    (projectId: string, video: HTMLVideoElement) => {
+      if (!video.videoWidth || !video.videoHeight) return;
+      const aspectRatio = video.videoWidth / video.videoHeight;
+      setVideoAspectRatios((current) =>
+        current[projectId] === aspectRatio
+          ? current
+          : { ...current, [projectId]: aspectRatio }
+      );
+    },
+    []
+  );
 
   // Zoom pop-out handlers
   const openZoom = useCallback(() => {
@@ -349,6 +374,12 @@ export default function VideoWorks({
     }
   }, [isExpanded]);
 
+  useEffect(() => {
+    if (isExpanded && footerProgress <= 0.001) return;
+    videoRef.current?.pause();
+    zoomedVideoRef.current?.pause();
+  }, [footerProgress, isExpanded]);
+
   // Touch gesture swipe on mobile: 1 clean swipe = 1 video transition
   useEffect(() => {
     if (!isExpanded || isZoomed) return;
@@ -482,6 +513,11 @@ export default function VideoWorks({
   // 3D Cylinder & Wave geometry parameters
   const cylinderRadius = 410;
   const stepAngleDeg = 38;
+  const preloadProject = isExpanded
+    ? videoProjects[activeIndex + 1]
+    : shouldPreload
+      ? videoProjects[0]
+      : undefined;
 
   return (
     <div
@@ -492,6 +528,19 @@ export default function VideoWorks({
         alignItems: "center"
       }}
     >
+      {preloadProject && (
+        <video
+          key={preloadProject.id}
+          src={preloadProject.source}
+          preload="auto"
+          muted
+          playsInline
+          aria-hidden="true"
+          tabIndex={-1}
+          className="hidden"
+        />
+      )}
+
       {/* ── Ambient Background Radiance ── */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
         <div
@@ -636,9 +685,15 @@ export default function VideoWorks({
                       ref={videoRef}
                       src={isExpanded ? project.source : undefined}
                       autoPlay={isExpanded}
+                      preload={isExpanded ? "auto" : "none"}
                       loop
                       muted={isZoomed ? true : isMuted}
                       playsInline
+                      onPlay={() => setIsPlaying(true)}
+                      onPause={() => setIsPlaying(false)}
+                      onLoadedMetadata={(event) =>
+                        updateVideoAspectRatio(project.id, event.currentTarget)
+                      }
                       className="w-full h-full object-cover transition-opacity duration-300"
                     />
 
@@ -650,6 +705,18 @@ export default function VideoWorks({
                         transition: "opacity 280ms ease-in-out",
                       }}
                     />
+
+                    <button
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        openZoom();
+                      }}
+                      className="absolute right-3 top-3 z-30 flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-black/75 text-white shadow-lg backdrop-blur-md transition-colors hover:bg-red-600 md:hidden"
+                      aria-label="Expand video"
+                      title="Expand video"
+                    >
+                      <Maximize2 className="h-5 w-5" />
+                    </button>
 
                     {/* Cinematic top overlay with Zoom Button (Desktop only) */}
                     <div
@@ -861,8 +928,15 @@ export default function VideoWorks({
         const isOpen = zoomPhase === "open";
         const vw = typeof window !== "undefined" ? window.innerWidth : 1200;
         const vh = typeof window !== "undefined" ? window.innerHeight : 800;
-        const targetWidth = Math.min(vw * 0.75, 1100);
-        const targetHeight = targetWidth * (9 / 16);
+        const currentProject = videoProjects[activeIndex];
+        const aspectRatio =
+          videoAspectRatios[currentProject.id] ??
+          getDeclaredAspectRatio(currentProject.aspect) ??
+          16 / 9;
+        const maxWidth = Math.min(vw * 0.9, 1100);
+        const maxHeight = vh * 0.85;
+        const targetWidth = Math.min(maxWidth, maxHeight * aspectRatio);
+        const targetHeight = targetWidth / aspectRatio;
         const targetTop = Math.max(20, (vh - targetHeight) / 2);
         const targetLeft = (vw - targetWidth) / 2;
 
@@ -870,8 +944,6 @@ export default function VideoWorks({
         const currentLeft = isOpen ? targetLeft : originRect.left;
         const currentWidth = isOpen ? targetWidth : originRect.width;
         const currentHeight = isOpen ? targetHeight : originRect.height;
-
-        const currentProject = videoProjects[activeIndex];
 
         return (
           <div className="fixed inset-0 z-50 overflow-hidden pointer-events-auto">
@@ -915,7 +987,12 @@ export default function VideoWorks({
                 loop
                 muted={isMuted}
                 playsInline
-                className="w-full h-full object-cover relative z-0"
+                onPlay={() => setIsPlaying(true)}
+                onPause={() => setIsPlaying(false)}
+                onLoadedMetadata={(event) =>
+                  updateVideoAspectRatio(currentProject.id, event.currentTarget)
+                }
+                className="relative z-0 h-full w-full bg-black object-contain"
               />
 
               {/* Subtle top & bottom dark vignettes for controls readability (hidden when not hovered) */}

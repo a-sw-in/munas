@@ -75,7 +75,7 @@ function isPortfolioContent(value: unknown): value is PortfolioContent {
     Array.isArray(value.imageProjects) &&
     value.imageProjects.length > 0 &&
     value.imageProjects.every(isImageProject) &&
-    value.imageProjects[value.imageProjects.length - 1].id === "video-works" &&
+    value.imageProjects[value.imageProjects.length - 1].image === "" &&
     new Set(value.imageProjects.map((project) => project.id)).size ===
       value.imageProjects.length &&
     Array.isArray(value.videoProjects) &&

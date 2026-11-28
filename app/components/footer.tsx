@@ -28,7 +28,6 @@ function DesktopFooter() {
             src="/assets/foot.png"
             alt="Portrait"
             fill
-            priority
             sizes="1340px"
             className="object-cover object-bottom"
           />
@@ -175,7 +174,6 @@ function MobileFooter() {
             src="/assets/foot.png"
             alt="Portrait"
             fill
-            priority
             sizes="(max-width: 700px) 168vw, 940px"
             className="object-contain object-bottom"
           />
