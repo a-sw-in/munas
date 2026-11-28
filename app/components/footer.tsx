@@ -159,7 +159,7 @@ function MobileFooter() {
   return (
     <div className="flex lg:hidden relative w-full min-h-[100svh] bg-black text-white flex-col justify-between overflow-hidden select-none">
       {/* ── Mobile Background Portrait (foot.png) ── */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-0 overflow-hidden">
+      <div className="absolute inset-0 flex items-end justify-center pointer-events-none z-0 overflow-hidden">
         {/* Mobile Atmospheric Red Halo Glow — Centered behind portrait */}
         <div
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(92vw,380px)] h-[min(92vw,380px)] rounded-full blur-[85px] pointer-events-none opacity-75"
@@ -169,20 +169,20 @@ function MobileFooter() {
           }}
         />
 
-        {/* Mobile Portrait Container — Large & Centered */}
-        <div className="relative w-full h-[min(70svh,38rem)] flex items-center justify-center">
+        {/* Enlarge and anchor the portrait above the mobile footer links */}
+        <div className="absolute bottom-[16svh] left-1/2 w-[min(168vw,58.8rem)] aspect-[1284/726] -translate-x-1/2">
           <Image
             src="/assets/foot.png"
             alt="Portrait"
             fill
             priority
-            sizes="100vw"
-            className="object-contain object-center scale-105"
+            sizes="(max-width: 700px) 168vw, 940px"
+            className="object-contain object-bottom"
           />
 
           {/* Seamless zero-edge blend on top, bottom, and sides */}
           <div
-            className="absolute inset-0 pointer-events-none"
+            className="absolute inset-0 z-10 pointer-events-none"
             style={{
               background: `
                 radial-gradient(ellipse 75% 65% at 50% 50%, transparent 42%, rgba(0,0,0,0.6) 75%, #000000 100%),
