@@ -1,0 +1,131 @@
+{
+  "introVideoSrc": "/assets/video.mp4",
+  "imageProjects": [
+    {
+      "id": "robin-sebastian",
+      "title": "Robin Sebastian",
+      "subtitle": "Visual Artist & Creative Technologist",
+      "image": "/projects/Screenshot 2026-11-14 at 4.21.40 PM.png",
+      "liveUrl": "https://sencruzo.web.app/"
+    },
+    {
+      "id": "cafe-website",
+      "title": "Cafe Website",
+      "subtitle": "Artisanal Bakery & Specialty Coffee",
+      "image": "/projects/Cafe Website.png",
+      "liveUrl": "https://mochaandmiso.web.app/"
+    },
+    {
+      "id": "julian-vance",
+      "title": "Photographer Portfolio",
+      "subtitle": "Editorial & Analog Photography",
+      "image": "/projects/Photographer Portfolio.png",
+      "liveUrl": "https://julianvance.vercel.app/"
+    },
+    {
+      "id": "portfolio-website",
+      "title": "Portfolio Website",
+      "subtitle": "Personal Developer & Designer Portfolio",
+      "image": "/projects/Portfolio Website.png",
+      "liveUrl": "https://jishnumondal.vercel.app/"
+    },
+    {
+      "id": "design-studio",
+      "title": "Design Studio",
+      "subtitle": "Digital Product & Design Direction",
+      "image": "/projects/Design Studio.png",
+      "liveUrl": "https://echo-design-studio-ex.vercel.app/"
+    },
+    {
+      "id": "portfolio-design",
+      "title": "Portfolio Design",
+      "subtitle": "Brand Identity & Spatial Architecture",
+      "image": "/projects/Portfolio Design.png",
+      "liveUrl": "https://echooo.web.app/"
+    },
+    {
+      "id": "video-works",
+      "title": "Video Works",
+      "subtitle": "Cinematography & Creative Direction",
+      "image": "",
+      "liveUrl": "#"
+    }
+  ],
+  "videoProjects": [
+    {
+      "id": "acid-record",
+      "title": "ACID Record",
+      "category": "Music Film & Performance",
+      "role": "Director of Photography",
+      "duration": "03:42",
+      "year": "2026",
+      "aspect": "2.39:1 Anamorphic",
+      "camera": "Arri Alexa 35 · Hawk V-Lite",
+      "client": "Warp & Ghost Records",
+      "synopsis": "A visceral neon-drenched exploration of underground soundscapes, captured on 35mm high-contrast tungsten stock with custom anamorphic lens flares.",
+      "poster": "/projects/Photographer Portfolio.png",
+      "source": "/assets/video.mp4",
+      "tags": ["35mm Anamorphic", "Dolby Vision", "Music Film"]
+    },
+    {
+      "id": "echo-spatial",
+      "title": "Echo Spatial Architecture",
+      "category": "Architectural & Spatial Film",
+      "role": "Cinematography & Color",
+      "duration": "02:18",
+      "year": "2025",
+      "aspect": "2.00:1 Univisium",
+      "camera": "RED V-Raptor 8K · Leica Summilux-C",
+      "client": "Studio Kroma Architecture",
+      "synopsis": "Brutalist concrete monoliths meet soft natural morning mist in an ambient visual study of acoustic resonance, negative space, and shadow architecture.",
+      "poster": "/projects/Design Studio.png",
+      "source": "/assets/video.mp4",
+      "tags": ["Spatial Cinema", "Monochrome Grade", "8K VistaVision"]
+    },
+    {
+      "id": "nocturne-film",
+      "title": "Nocturne Series",
+      "category": "Analog 35mm Narrative Film",
+      "role": "Visual Direction & Analog Color",
+      "duration": "04:55",
+      "year": "2025",
+      "aspect": "1.33:1 Academy",
+      "camera": "Arriflex 416 · Kodak Vision3 500T",
+      "client": "Independent Film Collective",
+      "synopsis": "Shot entirely during blue hour across Tokyo backstreets, capturing transient human encounters through film grain, rain reflections, and sodium-vapor luminescence.",
+      "poster": "/projects/Cafe Website.png",
+      "source": "/assets/video.mp4",
+      "tags": ["Kodak 500T", "Tokyo Blue Hour", "Analog 35mm"]
+    },
+    {
+      "id": "horizon-kinetic",
+      "title": "Horizon Kinetic Motion",
+      "category": "Commercial Automotive & Motion",
+      "role": "Lead Camera & Gimbal Rig",
+      "duration": "01:30",
+      "year": "2024",
+      "aspect": "2.39:1 Scope",
+      "camera": "Sony Venice 2 · Technocrane 38'",
+      "client": "Horizon Mobility Studio",
+      "synopsis": "High-speed pursuit across dry lake beds at dawn, synchronizing robotic arm crane movements with aerodynamic vehicle dynamics and morning sandstorms.",
+      "poster": "/projects/ICHHA Brand.png",
+      "source": "/assets/video.mp4",
+      "tags": ["Technocrane", "High-Speed Cinema", "Venice 2"]
+    },
+    {
+      "id": "solstice-ritual",
+      "title": "Solstice Ritual",
+      "category": "Fashion & Experimental Cinema",
+      "role": "Cinematographer & Lighting Director",
+      "duration": "02:40",
+      "year": "2024",
+      "aspect": "1.85:1 Flat",
+      "camera": "Panavision DXL2 · Primo 70",
+      "client": "Maison De L'Ombre",
+      "synopsis": "Haute couture garments juxtaposed against volcanic black-sand coastlines, sculpted with massive diffused tungsten arrays and natural oceanic wind.",
+      "poster": "/projects/Portfolio Design.png",
+      "source": "/assets/video.mp4",
+      "tags": ["Fashion Cinema", "Primo 70 Optics", "Natural Elements"]
+    }
+  ]
+}

@@ -20,104 +20,13 @@ import {
   Minimize2,
 } from "lucide-react";
 import Footer from "./footer";
+import type { VideoProject } from "@/app/lib/portfolio-content";
 
 export interface VideoWorksProps {
   isExpanded?: boolean;
   onReturn?: () => void;
+  videoProjects: VideoProject[];
 }
-
-export interface VideoProject {
-  id: string;
-  title: string;
-  category: string;
-  role: string;
-  duration: string;
-  year: string;
-  aspect: string;
-  camera: string;
-  client: string;
-  synopsis: string;
-  poster: string;
-  tags: string[];
-}
-
-const FEATURED_VIDEOS: VideoProject[] = [
-  {
-    id: "acid-record",
-    title: "ACID Record",
-    category: "Music Film & Performance",
-    role: "Director of Photography",
-    duration: "03:42",
-    year: "2026",
-    aspect: "2.39:1 Anamorphic",
-    camera: "Arri Alexa 35 · Hawk V-Lite",
-    client: "Warp & Ghost Records",
-    synopsis:
-      "A visceral neon-drenched exploration of underground soundscapes, captured on 35mm high-contrast tungsten stock with custom anamorphic lens flares.",
-    poster: "/projects/Photographer Portfolio.png",
-    tags: ["35mm Anamorphic", "Dolby Vision", "Music Film"],
-  },
-  {
-    id: "echo-spatial",
-    title: "Echo Spatial Architecture",
-    category: "Architectural & Spatial Film",
-    role: "Cinematography & Color",
-    duration: "02:18",
-    year: "2025",
-    aspect: "2.00:1 Univisium",
-    camera: "RED V-Raptor 8K · Leica Summilux-C",
-    client: "Studio Kroma Architecture",
-    synopsis:
-      "Brutalist concrete monoliths meet soft natural morning mist in an ambient visual study of acoustic resonance, negative space, and shadow architecture.",
-    poster: "/projects/Design Studio.png",
-    tags: ["Spatial Cinema", "Monochrome Grade", "8K VistaVision"],
-  },
-  {
-    id: "nocturne-film",
-    title: "Nocturne Series",
-    category: "Analog 35mm Narrative Film",
-    role: "Visual Direction & Analog Color",
-    duration: "04:55",
-    year: "2025",
-    aspect: "1.33:1 Academy",
-    camera: "Arriflex 416 · Kodak Vision3 500T",
-    client: "Independent Film Collective",
-    synopsis:
-      "Shot entirely during blue hour across Tokyo backstreets, capturing transient human encounters through film grain, rain reflections, and sodium-vapor luminescence.",
-    poster: "/projects/Cafe Website.png",
-    tags: ["Kodak 500T", "Tokyo Blue Hour", "Analog 35mm"],
-  },
-  {
-    id: "horizon-kinetic",
-    title: "Horizon Kinetic Motion",
-    category: "Commercial Automotive & Motion",
-    role: "Lead Camera & Gimbal Rig",
-    duration: "01:30",
-    year: "2024",
-    aspect: "2.39:1 Scope",
-    camera: "Sony Venice 2 · Technocrane 38'",
-    client: "Horizon Mobility Studio",
-    synopsis:
-      "High-speed pursuit across dry lake beds at dawn, synchronizing robotic arm crane movements with aerodynamic vehicle dynamics and morning sandstorms.",
-    poster: "/projects/ICHHA Brand.png",
-    tags: ["Technocrane", "High-Speed Cinema", "Venice 2"],
-  },
-  {
-    id: "solstice-ritual",
-    title: "Solstice Ritual",
-    category: "Fashion & Experimental Cinema",
-    role: "Cinematographer & Lighting Director",
-    duration: "02:40",
-    year: "2024",
-    aspect: "1.85:1 Flat",
-    camera: "Panavision DXL2 · Primo 70",
-    client: "Maison De L'Ombre",
-    synopsis:
-      "Haute couture garments juxtaposed against volcanic black-sand coastlines, sculpted with massive diffused tungsten arrays and natural oceanic wind.",
-    poster: "/projects/Portfolio Design.png",
-    tags: ["Fashion Cinema", "Primo 70 Optics", "Natural Elements"],
-  },
-];
 
 const subscribeToViewport = (onChange: () => void) => {
   window.addEventListener("resize", onChange);
@@ -129,6 +38,7 @@ const getServerIsMobileViewport = () => false;
 export default function VideoWorks({
   isExpanded = true,
   onReturn,
+  videoProjects,
 }: VideoWorksProps) {
   const isMobileViewport = useSyncExternalStore(
     subscribeToViewport,
@@ -273,7 +183,7 @@ export default function VideoWorks({
 
   // Slow, smooth harmonic wave easing transition (Perlin SmootherStep: 6t^5 - 15t^4 + 10t^3)
   const goToProject = useCallback((targetIndex: number) => {
-    if (targetIndex < 0 || targetIndex >= FEATURED_VIDEOS.length) return;
+    if (targetIndex < 0 || targetIndex >= videoProjects.length) return;
 
     const start = wheelPosRef.current;
     const end = targetIndex;
@@ -308,7 +218,7 @@ export default function VideoWorks({
     };
 
     animFrameRef.current = requestAnimationFrame(step);
-  }, []);
+  }, [videoProjects.length]);
 
   // Video timecode and progress update
   useEffect(() => {
@@ -388,7 +298,7 @@ export default function VideoWorks({
 
       if (isDown) {
         // Scroll DOWN -> wave transition to next video
-        if (activeIndexRef.current < FEATURED_VIDEOS.length - 1) {
+        if (activeIndexRef.current < videoProjects.length - 1) {
           wheelCooldown = now + 620;
           scrollLockRef.current = true;
           goToProject(activeIndexRef.current + 1);
@@ -422,7 +332,7 @@ export default function VideoWorks({
       window.removeEventListener("wheel", handleWheel);
       if (resetTimer) clearTimeout(resetTimer);
     };
-  }, [isExpanded, isZoomed, goToProject, onReturn, startFooterPhysics]);
+  }, [isExpanded, isZoomed, goToProject, onReturn, startFooterPhysics, videoProjects.length]);
 
   // Expanded timestamp to prevent entry gestures from leaking into onReturn
   const expandedAtRef = useRef(0);
@@ -472,7 +382,7 @@ export default function VideoWorks({
           startFooterPhysics();
           return;
         }
-        if (activeIndexRef.current < FEATURED_VIDEOS.length - 1) {
+        if (activeIndexRef.current < videoProjects.length - 1) {
           scrollLockRef.current = true;
           goToProject(activeIndexRef.current + 1);
           setTimeout(() => {
@@ -515,7 +425,7 @@ export default function VideoWorks({
       window.removeEventListener("touchstart", handleTouchStart);
       window.removeEventListener("touchend", handleTouchEnd);
     };
-  }, [isExpanded, isZoomed, goToProject, onReturn, startFooterPhysics]);
+  }, [isExpanded, isZoomed, goToProject, onReturn, startFooterPhysics, videoProjects.length]);
 
   // Keyboard navigation
   useEffect(() => {
@@ -539,10 +449,10 @@ export default function VideoWorks({
       if (isZoomed) return;
 
       if (e.key === "ArrowDown" || e.key === "PageDown") {
-        if (footerProgressRef.current > 0.001 || activeIndexRef.current === FEATURED_VIDEOS.length - 1) {
+        if (footerProgressRef.current > 0.001 || activeIndexRef.current === videoProjects.length - 1) {
           targetFooterProgress.current = Math.min(1, targetFooterProgress.current + 0.35);
           startFooterPhysics();
-        } else if (activeIndexRef.current < FEATURED_VIDEOS.length - 1) {
+        } else if (activeIndexRef.current < videoProjects.length - 1) {
           goToProject(activeIndexRef.current + 1);
         }
       } else if (e.key === "ArrowUp" || e.key === "PageUp") {
@@ -559,7 +469,15 @@ export default function VideoWorks({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [isExpanded, isZoomed, closeZoom, goToProject, onReturn, startFooterPhysics]);
+  }, [
+    isExpanded,
+    isZoomed,
+    closeZoom,
+    goToProject,
+    onReturn,
+    startFooterPhysics,
+    videoProjects.length,
+  ]);
 
   // 3D Cylinder & Wave geometry parameters
   const cylinderRadius = 410;
@@ -637,7 +555,7 @@ export default function VideoWorks({
           }}
           aria-label="Video Wheel"
         >
-          {FEATURED_VIDEOS.map((project, index) => {
+          {videoProjects.map((project, index) => {
             const offset = index - wheelPos;
             // On mobile: only remove the card below (offset > 0.4), keep the card above visible
             if (isMobileViewport) {
@@ -716,7 +634,7 @@ export default function VideoWorks({
                   <div className="absolute inset-0">
                     <video
                       ref={videoRef}
-                      src={isExpanded ? "/assets/video.mp4" : undefined}
+                      src={isExpanded ? project.source : undefined}
                       autoPlay={isExpanded}
                       loop
                       muted={isZoomed ? true : isMuted}
@@ -795,7 +713,7 @@ export default function VideoWorks({
                 {!isActive && (
                   <div className="absolute inset-0 p-4 flex flex-col justify-between bg-black/40">
                     <div className="flex items-center justify-between text-xs font-mono text-white/50">
-                      <span>0{index + 1}</span>
+                      <span>{String(index + 1).padStart(2, "0")}</span>
                       <span>{project.duration}</span>
                     </div>
                     <div className="flex items-center justify-center">
@@ -828,7 +746,7 @@ export default function VideoWorks({
           }}
           aria-label="Project Text Showcase"
         >
-          {FEATURED_VIDEOS.map((project, index) => {
+          {videoProjects.map((project, index) => {
             const offset = index - wheelPos;
             // No previous or next text visibility when resting; only active text is visible
             if (Math.abs(offset) >= 0.8) return null;
@@ -902,14 +820,14 @@ export default function VideoWorks({
           </button>
 
           <div className="flex flex-col items-center gap-2.5 py-1">
-            {FEATURED_VIDEOS.map((_, i) => {
+            {videoProjects.map((_, i) => {
               const isSelected = i === activeIndex;
               return (
                 <button
-                  key={i}
+                  key={videoProjects[i].id}
                   onClick={() => goToProject(i)}
                   className="group relative flex items-center justify-center cursor-pointer p-0.5"
-                  title={`0${i + 1}`}
+                  title={String(i + 1).padStart(2, "0")}
                 >
                   <span
                     className={`block rounded-full transition-all duration-300 ${
@@ -925,7 +843,7 @@ export default function VideoWorks({
 
           <button
             onClick={() =>
-              goToProject(Math.min(FEATURED_VIDEOS.length - 1, activeIndex + 1))
+              goToProject(Math.min(videoProjects.length - 1, activeIndex + 1))
             }
             className="w-7 h-7 rounded-full bg-white/5 hover:bg-white/15 text-white/60 hover:text-white border border-white/10 flex items-center justify-center transition-all cursor-pointer"
             title="Next Video"
@@ -953,7 +871,7 @@ export default function VideoWorks({
         const currentWidth = isOpen ? targetWidth : originRect.width;
         const currentHeight = isOpen ? targetHeight : originRect.height;
 
-        const currentProject = FEATURED_VIDEOS[activeIndex];
+        const currentProject = videoProjects[activeIndex];
 
         return (
           <div className="fixed inset-0 z-50 overflow-hidden pointer-events-auto">
@@ -992,7 +910,7 @@ export default function VideoWorks({
               {/* Synchronized Zoomed Video Player */}
               <video
                 ref={zoomedVideoRef}
-                src={isZoomed ? "/assets/video.mp4" : undefined}
+                src={isZoomed ? currentProject.source : undefined}
                 autoPlay={isZoomed}
                 loop
                 muted={isMuted}

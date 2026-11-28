@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Button from "./insta";
+import { loadPortfolioContent } from "@/app/lib/portfolio-content";
 
 export default function Video({
   isPlaying = false,
@@ -13,6 +14,25 @@ export default function Video({
   const videoRef = useRef<HTMLVideoElement>(null);
   const mobileVideoRef = useRef<HTMLVideoElement>(null);
   const [isMobileClient, setIsMobileClient] = useState<boolean | null>(null);
+  const [videoSrc, setVideoSrc] = useState<string | null>(null);
+  const [sourceError, setSourceError] = useState(false);
+
+  useEffect(() => {
+    let isCurrent = true;
+    loadPortfolioContent()
+      .then(({ introVideoSrc }) => {
+        if (isCurrent) setVideoSrc(introVideoSrc);
+      })
+      .catch((error: unknown) => {
+        if (!isCurrent) return;
+        console.error("Failed to load intro video data", error);
+        setSourceError(true);
+      });
+
+    return () => {
+      isCurrent = false;
+    };
+  }, []);
 
   // Detect screen size on client mount and initialize iOS-compliant video buffering
   useEffect(() => {
@@ -32,7 +52,7 @@ export default function Video({
       activeEl.muted = true;
       activeEl.load();
     }
-  }, [isMobileClient]);
+  }, [isMobileClient, videoSrc]);
 
   useEffect(() => {
     if (isMobileClient === null) return;
@@ -48,13 +68,21 @@ export default function Video({
         activeEl.pause();
       }
     }
-  }, [isPlaying, isMobileClient]);
+  }, [isPlaying, isMobileClient, videoSrc]);
 
   return (
     <section
       className="fixed inset-0 w-full h-full overflow-hidden"
       style={{ background: "#050506" }}
     >
+      {sourceError && (
+        <p
+          role="alert"
+          className="absolute inset-x-4 bottom-8 z-30 text-center text-sm text-white/70"
+        >
+          Video content could not be loaded.
+        </p>
+      )}
       {/* ════════════════════════════════════════════════════════
           LAPTOP / PC VIEW  — hidden on mobile, 100% UNTOUCHED
       ════════════════════════════════════════════════════════ */}
@@ -89,8 +117,8 @@ export default function Video({
             objectPosition: "center",
           }}
         >
-          {isMobileClient !== true && (
-            <source src="/assets/video.mp4" type="video/mp4" />
+          {isMobileClient !== true && videoSrc && (
+            <source src={videoSrc} type="video/mp4" />
           )}
         </video>
         {/* Subtle dark vignette overlay when split */}
@@ -206,8 +234,8 @@ export default function Video({
             preload="auto"
             className="w-full h-full object-cover object-center"
           >
-            {isMobileClient !== false && (
-              <source src="/assets/video.mp4" type="video/mp4" />
+            {isMobileClient !== false && videoSrc && (
+              <source src={videoSrc} type="video/mp4" />
             )}
           </video>
           {/* Vignette — fades in when split, same as desktop */}

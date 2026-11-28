@@ -172,26 +172,6 @@ export default function Home() {
     setTimeout(() => { setSection(0); }, FADE_MS);
   }, []);
 
-  /* ── Pre-warm Assets (Project Images) ── */
-  useEffect(() => {
-    const projectImages = [
-      "/projects/Screenshot 2026-11-14 at 4.21.40 PM.png",
-      "/projects/Cafe Website.png",
-      "/projects/Photographer Portfolio.png",
-      "/projects/Portfolio Website.png",
-      "/projects/Design Studio.png",
-      "/projects/Portfolio Design.png",
-    ];
-
-    projectImages.forEach((src) => {
-      const img = new window.Image();
-      img.src = src;
-      if (typeof img.decode === "function") {
-        img.decode().catch(() => {});
-      }
-    });
-  }, []);
-
   /* ── Wheel trigger (No cursor movement required) ── */
   useEffect(() => {
     const onWheel = (e: WheelEvent) => {

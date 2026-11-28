@@ -3,84 +3,13 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { ExternalLink } from "lucide-react";
 import VideoWorks from "./videoworks";
+import {
+  loadPortfolioContent,
+  type ImageProject,
+  type VideoProject,
+} from "@/app/lib/portfolio-content";
 
-export interface ProjectItem {
-  id: string;
-  title: string;
-  subtitle: string;
-  counter: string;
-  image: string;
-  liveUrl: string;
-}
-
-const PROJECTS: ProjectItem[] = [
-  {
-    id: "robin-sebastian",
-    title: "Robin Sebastian",
-    subtitle: "Visual Artist & Creative Technologist",
-    counter: "01 / 07",
-    image: "/projects/Screenshot 2026-11-14 at 4.21.40 PM.png",
-    liveUrl: "https://sencruzo.web.app/",
-  },
-  {
-    id: "cafe-website",
-    title: "Cafe Website",
-    subtitle: "Artisanal Bakery & Specialty Coffee",
-    counter: "02 / 07",
-    image: "/projects/Cafe Website.png",
-    liveUrl: "https://mochaandmiso.web.app/",
-  },
-  {
-    id: "julian-vance",
-    title: "Photographer Portfolio",
-    subtitle: "Editorial & Analog Photography",
-    counter: "03 / 07",
-    image: "/projects/Photographer Portfolio.png",
-    liveUrl: "https://julianvance.vercel.app/",
-  },
-  {
-    id: "portfolio-website",
-    title: "Portfolio Website",
-    subtitle: "Personal Developer & Designer Portfolio",
-    counter: "04 / 07",
-    image: "/projects/Portfolio Website.png",
-    liveUrl: "https://jishnumondal.vercel.app/",
-  },
-  {
-    id: "design-studio",
-    title: "Design Studio",
-    subtitle: "Digital Product & Design Direction",
-    counter: "05 / 07",
-    image: "/projects/Design Studio.png",
-    liveUrl: "https://echo-design-studio-ex.vercel.app/",
-  },
-  {
-    id: "portfolio-design",
-    title: "Portfolio Design",
-    subtitle: "Brand Identity & Spatial Architecture",
-    counter: "06 / 07",
-    image: "/projects/Portfolio Design.png",
-    liveUrl: "https://echooo.web.app/",
-  },
-  {
-    id: "video-works",
-    title: "Video Works",
-    subtitle: "Cinematography & Creative Direction",
-    counter: "07 / 07",
-    image: "", // Window into the full VideoWorks view
-    liveUrl: "#",
-  },
-];
-
-const TOTAL = PROJECTS.length; // 7 cards (indices 0 to 6)
 const SLICES = 8;
-
-// Carousel scroll positions:
-// 0.0 → 6.0: horizontal carousel of 7 cards (Robin Sebastian → Video Works)
-// 6.0 → 7.4: Video Works card window expands wider & wider until it vanishes into fullscreen
-const CAROUSEL_END = 6.0;   // 100% of carousel (Card 6 in center)
-const EXPAND_END   = 7.4;   // Fullscreen window expansion complete
-const REAL_MAX     = EXPAND_END; // Maximum scroll position
 
 export interface WorkProps {
   isActive?: boolean;
@@ -107,6 +36,15 @@ export default function Work({
   const swipeStartTime = useRef(0);
   const hasSwiped = useRef(false);
   const lastActionTime = useRef(0);
+  const [projects, setProjects] = useState<ImageProject[]>([]);
+  const [videoProjects, setVideoProjects] = useState<VideoProject[]>([]);
+  const [projectsLoading, setProjectsLoading] = useState(true);
+  const [projectsError, setProjectsError] = useState<string | null>(null);
+
+  const total = projects.length;
+  const carouselEnd = Math.max(0, total - 1);
+  const expandEnd = carouselEnd + 1.4;
+  const realMax = expandEnd;
 
   // Entrance cooldown on PC after entering Works to avoid momentum bleed
   const enteredAt = useRef(0);
@@ -121,9 +59,30 @@ export default function Work({
   const [cardSpacing, setCardSpacing] = useState(540);
   const [viewport, setViewport] = useState({ w: 1200, h: 800 });
 
+  useEffect(() => {
+    let isCurrent = true;
+    loadPortfolioContent()
+      .then(({ imageProjects, videoProjects: loadedVideoProjects }) => {
+        if (!isCurrent) return;
+        setProjects(imageProjects);
+        setVideoProjects(loadedVideoProjects);
+        setProjectsLoading(false);
+      })
+      .catch((error: unknown) => {
+        if (!isCurrent) return;
+        console.error("Failed to load portfolio projects", error);
+        setProjectsError("Portfolio projects could not be loaded.");
+        setProjectsLoading(false);
+      });
+
+    return () => {
+      isCurrent = false;
+    };
+  }, []);
+
   // Pre-decode project images on mount to prevent GPU texture upload stalls
   useEffect(() => {
-    PROJECTS.forEach((p) => {
+    projects.forEach((p) => {
       if (!p.image) return;
       const img = new window.Image();
       img.src = p.image;
@@ -131,7 +90,7 @@ export default function Work({
         img.decode().catch(() => {});
       }
     });
-  }, []);
+  }, [projects]);
 
   useEffect(() => {
     const updateDimensions = () => {
@@ -164,8 +123,8 @@ export default function Work({
 
       // When expanding into fullscreen VideoWorks (or returning), increase speed by 30%
       const isWindowTransition =
-        targetPos.current >= EXPAND_END - 0.05 ||
-        (currentPosRef.current >= CAROUSEL_END - 0.1 && targetPos.current <= CAROUSEL_END + 0.1);
+        targetPos.current >= expandEnd - 0.05 ||
+        (currentPosRef.current >= carouselEnd - 0.1 && targetPos.current <= carouselEnd + 0.1);
       const ease = isWindowTransition ? baseEase * 1.30 : baseEase;
 
       currentPosRef.current += diff * ease;
@@ -174,37 +133,37 @@ export default function Work({
     };
 
     animFrame.current = requestAnimationFrame(tick);
-  }, []);
+  }, [carouselEnd, expandEnd]);
 
   // Navigate directly to an integer card index (centering it)
   const goToCard = useCallback((index: number) => {
-    const next = Math.max(0, Math.min(REAL_MAX, index));
+    const next = Math.max(0, Math.min(realMax, index));
     targetPos.current = next;
     startPhysics();
-  }, [startPhysics]);
+  }, [realMax, startPhysics]);
 
-  // Swipe Forward: advance to next card (or expand to VideoWorks from card 6)
+  // Swipe forward through projects, then expand the final Video Works card.
   const nextCard = useCallback(() => {
-    if (currentPosRef.current >= EXPAND_END - 0.05) return;
+    if (currentPosRef.current >= expandEnd - 0.05) return;
     const cur = targetPos.current;
-    if (cur >= CAROUSEL_END - 0.1) {
+    if (cur >= carouselEnd - 0.1) {
       // Automatically expand window card to fullscreen with increased speed
-      goToCard(EXPAND_END);
+      goToCard(expandEnd);
     } else {
       goToCard(Math.round(cur) + 1);
     }
-  }, [goToCard]);
+  }, [carouselEnd, expandEnd, goToCard]);
 
   // Swipe Backward: return to previous card (or return to previous section at card 0)
   const prevCard = useCallback(() => {
-    if (currentPosRef.current >= EXPAND_END - 0.05) return;
+    if (currentPosRef.current >= expandEnd - 0.05) return;
     const cur = Math.round(targetPos.current);
     if (cur <= 0) {
       if (onPrevSection) onPrevSection();
     } else {
       goToCard(cur - 1);
     }
-  }, [goToCard, onPrevSection]);
+  }, [expandEnd, goToCard, onPrevSection]);
 
   // Unified swipe action with debouncing to ensure exactly 1 card per swipe
   const triggerSwipe = useCallback((direction: "next" | "prev") => {
@@ -231,17 +190,18 @@ export default function Work({
 
   // Update exit ratio whenever currentPos changes
   useEffect(() => {
+    if (total === 0) return;
     const expandProgress = Math.max(
       0,
-      Math.min(1, (currentPos - CAROUSEL_END) / (EXPAND_END - CAROUSEL_END))
+      Math.min(1, (currentPos - carouselEnd) / (expandEnd - carouselEnd))
     );
     if (onExitProgress) onExitProgress(expandProgress);
-  }, [currentPos, onExitProgress]);
+  }, [carouselEnd, currentPos, expandEnd, onExitProgress, total]);
 
   // Pointer swipe handlers:
   // Discrete swipe recognition - immediate response on PC mouse drag and mobile touch
   const onPointerDown = (e: React.PointerEvent) => {
-    if (currentPosRef.current >= EXPAND_END - 0.05) return;
+    if (currentPosRef.current >= expandEnd - 0.05) return;
     isPointerDown.current = true;
     hasSwiped.current = false;
     swipeStartX.current = e.clientX;
@@ -254,12 +214,12 @@ export default function Work({
 
   const onPointerMove = (e: React.PointerEvent) => {
     if (!isPointerDown.current || hasSwiped.current) return;
-    if (currentPosRef.current >= EXPAND_END - 0.05) return;
+    if (currentPosRef.current >= expandEnd - 0.05) return;
 
     const dx = e.clientX - swipeStartX.current;
     const dy = e.clientY - swipeStartY.current;
 
-    const isAtWindowCard = targetPos.current >= CAROUSEL_END - 0.2;
+    const isAtWindowCard = targetPos.current >= carouselEnd - 0.2;
 
     // Movement threshold to trigger swipe (quick 22px movement on PC mouse drag or touch)
     const SWIPE_THRESHOLD = isAtWindowCard ? 18 : 22;
@@ -285,12 +245,12 @@ export default function Work({
     } catch {}
 
     // Check for quick flick gesture if movement threshold wasn't hit during move
-    if (!hasSwiped.current && currentPosRef.current < EXPAND_END - 0.05) {
+    if (!hasSwiped.current && currentPosRef.current < expandEnd - 0.05) {
       const dx = e.clientX - swipeStartX.current;
       const dy = e.clientY - swipeStartY.current;
       const dt = performance.now() - swipeStartTime.current;
 
-      const isAtWindowCard = targetPos.current >= CAROUSEL_END - 0.2;
+      const isAtWindowCard = targetPos.current >= carouselEnd - 0.2;
       const flickThreshold = isAtWindowCard ? 14 : 18;
 
       if (dt < 320 && (Math.abs(dx) > flickThreshold || Math.abs(dy) > flickThreshold)) {
@@ -309,7 +269,7 @@ export default function Work({
   // Keyboard navigation: Left/Right/Up/Down moves cleanly card-by-card
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (currentPosRef.current >= EXPAND_END - 0.05) return;
+      if (projectsLoading || currentPosRef.current >= expandEnd - 0.05) return;
       if (e.key === "ArrowRight" || e.key === "ArrowDown") {
         triggerSwipe("next");
       } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
@@ -318,18 +278,18 @@ export default function Work({
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [triggerSwipe]);
+  }, [expandEnd, projectsLoading, triggerSwipe]);
 
   // Wheel — calibrated card-by-card snap with immediate responsiveness on PC trackpad / mouse
   useEffect(() => {
-    if (!isActive) return;
+    if (!isActive || projectsLoading) return;
 
     let wheelAccumulator = 0;
     let wheelCooldown = 0;
     let resetTimer: NodeJS.Timeout | null = null;
 
     const onWheel = (e: WheelEvent) => {
-      if (currentPosRef.current >= EXPAND_END - 0.05) return;
+      if (currentPosRef.current >= expandEnd - 0.05) return;
 
       const now = performance.now();
 
@@ -375,17 +335,41 @@ export default function Work({
       window.removeEventListener("wheel", onWheel);
       if (resetTimer) clearTimeout(resetTimer);
     };
-  }, [isActive, triggerSwipe]);
+  }, [expandEnd, isActive, projectsLoading, triggerSwipe]);
+
+  if (projectsLoading) {
+    return (
+      <section
+        id="works"
+        className="relative w-full h-full min-h-[100svh] flex items-center justify-center bg-[#050506] text-sm text-white/60"
+      >
+        Loading projects...
+      </section>
+    );
+  }
+
+  if (projectsError) {
+    return (
+      <section
+        id="works"
+        role="alert"
+        className="relative w-full h-full min-h-[100svh] flex items-center justify-center bg-[#050506] px-6 text-center text-sm text-white/70"
+      >
+        {projectsError}
+      </section>
+    );
+  }
 
   // Active project for caption
-  const clampedPos = Math.max(0, Math.min(TOTAL - 1, currentPos));
-  const normalizedIndex = Math.min(TOTAL - 1, Math.max(0, Math.round(clampedPos)));
-  const activeProject = PROJECTS[normalizedIndex];
+  const clampedPos = Math.max(0, Math.min(total - 1, currentPos));
+  const normalizedIndex = Math.min(total - 1, Math.max(0, Math.round(clampedPos)));
+  const activeProject = projects[normalizedIndex];
+  const counter = `${String(normalizedIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
 
-  // Expansion of the last card window into fullscreen (6.0 → 7.4)
+  // Expansion of the last card into the fullscreen Video Works view
   const expandProgress = Math.max(
     0,
-    Math.min(1, (currentPos - CAROUSEL_END) / (EXPAND_END - CAROUSEL_END))
+    Math.min(1, (currentPos - carouselEnd) / (expandEnd - carouselEnd))
   );
 
   // Card window dimensions
@@ -445,7 +429,7 @@ export default function Work({
             transformStyle: expandProgress > 0 ? "flat" : "preserve-3d",
           }}
         >
-          {PROJECTS.map((project, idx) => {
+          {projects.map((project, idx) => {
             // Linear offset from current position
             const diff = idx - currentPos;
             const absDiff = Math.abs(diff);
@@ -480,7 +464,7 @@ export default function Work({
                   if (isVideoWorks) {
                     // Tap on VideoWorks card expands straight to fullscreen
                     e.stopPropagation();
-                    goToCard(EXPAND_END);
+                    goToCard(expandEnd);
                     return;
                   }
                   if (absDiff > 0.25) {
@@ -560,8 +544,9 @@ export default function Work({
                     >
                       <VideoWorks
                         isExpanded={expandProgress >= 0.99}
+                        videoProjects={videoProjects}
                         onReturn={() => {
-                          goToCard(CAROUSEL_END);
+                          goToCard(carouselEnd);
                         }}
                       />
                     </div>
@@ -650,7 +635,7 @@ export default function Work({
             {activeProject.subtitle}
           </p>
           <p className="text-[11px] sm:text-xs font-mono tracking-widest text-white/35 pt-1 font-semibold">
-            {activeProject.counter}
+            {counter}
           </p>
         </div>
       </div>
