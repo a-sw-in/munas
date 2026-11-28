@@ -1,6 +1,12 @@
 "use client";
 
-import { useState, useRef, useEffect, useCallback } from "react";
+import {
+  useState,
+  useRef,
+  useEffect,
+  useCallback,
+  useSyncExternalStore,
+} from "react";
 import {
   Play,
   Pause,
@@ -113,10 +119,23 @@ const FEATURED_VIDEOS: VideoProject[] = [
   },
 ];
 
+const subscribeToViewport = (onChange: () => void) => {
+  window.addEventListener("resize", onChange);
+  return () => window.removeEventListener("resize", onChange);
+};
+const getIsMobileViewport = () => window.innerWidth < 768;
+const getServerIsMobileViewport = () => false;
+
 export default function VideoWorks({
   isExpanded = true,
   onReturn,
 }: VideoWorksProps) {
+  const isMobileViewport = useSyncExternalStore(
+    subscribeToViewport,
+    getIsMobileViewport,
+    getServerIsMobileViewport
+  );
+
   // Current active project index (0, 1, 2, ...)
   const [activeIndex, setActiveIndex] = useState(0);
   const activeIndexRef = useRef(0);
@@ -548,7 +567,7 @@ export default function VideoWorks({
 
   return (
     <div
-      className="relative w-full h-full min-h-screen overflow-hidden flex flex-col justify-between select-none"
+      className="relative w-full h-full min-h-[100svh] overflow-hidden flex flex-col justify-between select-none"
       style={{
         backgroundColor: "#050506",
         color: "#ffffff",
@@ -600,7 +619,7 @@ export default function VideoWorks({
       </div>
 
       {/* ── Main Dual Wheel Stage: Left Video Wheel & Right Pure Typography ── */}
-      <main className="relative z-20 flex-1 w-[100vw] items-center max-w-5xl xl:max-w-6xl mx-auto flex flex-col lg:flex-row justify-center px-6 sm:px-10 py-2 gap-4 sm:gap-6 lg:gap-14 overflow-hidden"
+      <main className="relative z-20 flex-1 w-full items-center max-w-5xl xl:max-w-6xl mx-auto flex flex-col lg:flex-row justify-center px-6 sm:px-10 py-2 gap-4 sm:gap-6 lg:gap-14 overflow-hidden"
       >
         {/* ========================================================= */}
         {/* LEFT SIDE: 3D SLOW WAVE VIDEO MOVEMENT (CENTERED)         */}
@@ -620,10 +639,8 @@ export default function VideoWorks({
         >
           {FEATURED_VIDEOS.map((project, index) => {
             const offset = index - wheelPos;
-            const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
-
             // On mobile: only remove the card below (offset > 0.4), keep the card above visible
-            if (isMobile) {
+            if (isMobileViewport) {
               if (offset > 0.4 || offset < -2.2) return null;
             } else {
               // On PC: show full 3D cylinder wheel (cards above and below)
@@ -823,8 +840,6 @@ export default function VideoWorks({
             const opacity = Math.pow(Math.max(0, 1 - Math.abs(offset) * 1.35), 1.5);
             const scale = Math.max(0.92, 1 - Math.abs(offset) * 0.08);
             const isActive = index === activeIndex;
-            const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
-
             return (
               <div
                 key={`text-${project.id}`}
@@ -832,7 +847,7 @@ export default function VideoWorks({
                   isActive ? "cursor-default pointer-events-auto" : "pointer-events-none"
                 }`}
                 style={{
-                  top: isMobile ? "46%" : "50%",
+                  top: isMobileViewport ? "46%" : "50%",
                   left: "50%",
                   transform: `translate(-50%, -50%) translate3d(0, ${textWaveY}px, 0) rotateX(${textTiltX}deg) scale(${scale})`,
                   opacity,

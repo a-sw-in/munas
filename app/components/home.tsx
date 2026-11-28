@@ -133,7 +133,7 @@ function MunasTitle() {
 
   return (
     <h1
-      className="text-[clamp(4rem,12vw,9rem)] font-black text-white leading-none tracking-tighter"
+      className="text-[clamp(2.8rem,12vw,9rem)] font-black text-white leading-none tracking-tighter"
       style={{
         textShadow: "0 0 80px rgba(150,180,255,0.14)",
         // Phase 1: whole title slides in; letters remain blurred during this
@@ -218,7 +218,7 @@ function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col overflow-hidden bg-[#0c0e14]"
+      className="relative min-h-[100svh] flex flex-col overflow-hidden bg-[#0c0e14]"
     >
       <FlutedBg />
 

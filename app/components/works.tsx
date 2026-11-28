@@ -402,7 +402,7 @@ export default function Work({
   return (
     <section
       id="works"
-      className="relative w-full h-full min-h-screen flex flex-col justify-center items-center select-none overflow-hidden"
+      className="relative w-full h-full min-h-[100svh] flex flex-col justify-center items-center select-none overflow-hidden"
       style={{
         backgroundColor: "transparent",
         color: "#ffffff",

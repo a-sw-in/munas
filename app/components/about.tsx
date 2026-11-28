@@ -47,7 +47,7 @@ export default function About({
   return (
     <section
       id="about"
-      className="relative w-full min-h-screen overflow-hidden"
+      className="relative w-full min-h-[100svh] overflow-hidden"
       style={{ background: "#050506" }}
     >
       {/* ══════════════════════════════════════════════════════════════════
@@ -56,7 +56,7 @@ export default function About({
       ══════════════════════════════════════════════════════════════════ */}
 
       {/* IMAGE AREA — fluted-bg.jpg oval-faded behind, munas.png on top */}
-      <div className="hidden md:block absolute right-[-60px] top-[10vh] w-[45%] h-full z-0">
+      <div className="hidden lg:block absolute right-[-60px] top-[10vh] w-[45%] h-full z-0">
         {/* fluted-bg.jpg with oval mask */}
         <div
           className="absolute inset-0 z-0"
@@ -102,7 +102,7 @@ export default function About({
       {/* LEFT CONTENT PANEL (PC) */}
       <div
         ref={panelRef}
-        className="hidden md:flex relative z-20 flex-col justify-center min-h-screen py-16"
+        className="hidden lg:flex relative z-20 flex-col justify-center min-h-[100svh] py-16"
         style={{
           width: "42%",
           paddingLeft: "clamp(4rem, 8vw, 8rem)",
@@ -116,7 +116,7 @@ export default function About({
 
         {/* Name */}
         <h1
-          className="wi wi-2 font-black text-white leading-none mb-5  tracking-tight"
+          className="wi wi-2 font-black text-white leading-none  tracking-tight"
           style={{ fontSize: "clamp(3rem, 6vw, 5.5rem)" }}
         >
           Munas M K
@@ -124,12 +124,12 @@ export default function About({
 
         {/* Tentang Saya */}
         <h3
-          className="wi wi-3 text-white font-bold text-sm mb-2"
+          className="wi wi-3 text-white font-bold text-sm"
           style={{ paddingTop: "clamp(1rem, 2vw, 2rem)" }}
         >
           Tentang Saya :
         </h3>
-        <p className="wi wi-4 text-white/55 text-[13px] leading-[1.5] mb-7 max-w-[400px]">
+        <p className="wi wi-4 text-white/55 text-[13px] leading-[1.5] mb-3 max-w-[400px]">
           Seorang graphic designer otodidak dan mahasiswa Manajemen yang memandang
           desain sebagai alat strategis, bukan sekadar estetika. Bagi saya, Branding
           adalah perpaduan antara desain dan pemasaran. Bagaimana visual membentuk
@@ -139,7 +139,7 @@ export default function About({
 
         {/* 2-column: Pengalaman | Pendidikan */}
         <div
-          className="wi wi-5 grid grid-cols-2 gap-x-6 gap-y-5 mb-6"
+          className="wi wi-5 grid grid-cols-2 gap-x-6 gap-y-5"
           style={{ paddingTop: "clamp(0.5rem, 0.5vw, 1rem)" }}
         >
           {/* Col 1 — Pengalaman */}
@@ -238,7 +238,7 @@ export default function About({
           munas.png in background WITHOUT any fade or filter, just grayscale
           Text on bottom section with upward black gradient fade
       ══════════════════════════════════════════════════════════════════ */}
-      <div className="block md:hidden w-full h-full min-h-screen relative">
+      <div className="absolute inset-0 block lg:hidden w-full h-full min-h-[100svh]">
         {/* Background munas.png with fluted-bg backdrop */}
         <div className="absolute inset-0 z-0 pointer-events-none">
           {/* fluted-bg.jpg with oval mask */}
@@ -261,11 +261,7 @@ export default function About({
             alt="Munas M K"
             fill
             sizes="100vw"
-            className="object-cover object-top z-10 grayscale"
-            style={{paddingBottom:'6rem',
-              marginLeft:'3rem',
-              
-            }}
+            className="object-cover object-[50%_15%] z-10 grayscale"
             priority
           />
         </div>
@@ -282,7 +278,8 @@ export default function About({
         {/* Text placed at the bottom section directly over the fade */}
         <div
           ref={mobilePanelRef}
-          className="relative z-20 flex flex-col justify-end min-h-screen px-6 pt-[48vh] pb-10"
+          data-touch-scroll
+          className="relative z-20 flex min-h-0 h-[100svh] flex-col justify-start overflow-y-auto overscroll-contain px-6 pt-[clamp(8rem,31dvh,18rem)] pb-6"
         >
           <div className="w-full" style={{ marginLeft: "0rem", marginBottom: "2rem" }} >
             {/* Hello I'am */}

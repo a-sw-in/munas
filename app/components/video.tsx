@@ -16,16 +16,23 @@ export default function Video({
 
   // Detect screen size on client mount and initialize iOS-compliant video buffering
   useEffect(() => {
-    const isMobile = window.innerWidth < 768;
-    setIsMobileClient(isMobile);
+    const mobileQuery = window.matchMedia("(max-width: 1023px)");
+    const updateViewport = () => setIsMobileClient(mobileQuery.matches);
+    updateViewport();
+    mobileQuery.addEventListener("change", updateViewport);
+    return () => mobileQuery.removeEventListener("change", updateViewport);
+  }, []);
 
-    const activeEl = isMobile ? mobileVideoRef.current : videoRef.current;
+  useEffect(() => {
+    if (isMobileClient === null) return;
+    const activeEl = isMobileClient ? mobileVideoRef.current : videoRef.current;
+
     if (activeEl) {
       activeEl.defaultMuted = true;
       activeEl.muted = true;
       activeEl.load();
     }
-  }, []);
+  }, [isMobileClient]);
 
   useEffect(() => {
     if (isMobileClient === null) return;
@@ -54,7 +61,7 @@ export default function Video({
 
       {/* Video card — left side */}
       <div
-        className="hidden md:block z-10"
+        className="hidden lg:block z-10"
         style={{
           position: "absolute",
           top: isSplit ? "10vh" : "0",
@@ -98,7 +105,7 @@ export default function Video({
 
       {/* Right content panel */}
       <div
-        className="hidden md:flex relative z-20 flex-col justify-center min-h-screen"
+        className="hidden lg:flex relative z-20 flex-col justify-center min-h-[100svh]"
         style={{
           marginLeft: "auto",
           width: "46%",
@@ -169,7 +176,7 @@ export default function Video({
           Always rendered — animated via CSS transitions exactly
           like the desktop, driven by isSplit state.
       ════════════════════════════════════════════════════════ */}
-      <div className="block md:hidden absolute inset-0 w-full h-full z-10">
+      <div className="block lg:hidden absolute inset-0 w-full h-full z-10">
 
         {/* ── Mobile Video Card ──
             Not split → fullscreen (top:0, left:0, w:100%, h:100%, radius:0)

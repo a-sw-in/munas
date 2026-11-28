@@ -12,6 +12,18 @@ const FADE_MS  = 480;
 const SLIDE_MS = 950; // Slower, silky smooth slide between About and Video
 const LOCK_MS  = 950; // Cooldown matching slide duration
 
+function canScrollWithin(target: EventTarget | null, deltaY: number) {
+  if (!(target instanceof Element)) return false;
+  const scrollContainer = target.closest<HTMLElement>("[data-touch-scroll]");
+  if (!scrollContainer || scrollContainer.scrollHeight <= scrollContainer.clientHeight) {
+    return false;
+  }
+
+  return deltaY > 0
+    ? scrollContainer.scrollTop + scrollContainer.clientHeight < scrollContainer.scrollHeight - 1
+    : scrollContainer.scrollTop > 0;
+}
+
 // Steps:
 // 0 = Home
 // 1 = About
@@ -186,6 +198,8 @@ export default function Home() {
       // 1. If currently in transition lock, ignore all wheel events
       if (isLockedRef.current) return;
 
+      if (canScrollWithin(e.target, e.deltaY)) return;
+
       // 2. Ignore micro-jitters / accidental touches (< 18px threshold for responsive first swipe)
       if (Math.abs(e.deltaY) < 18) return;
 
@@ -239,6 +253,8 @@ export default function Home() {
       if (isLockedRef.current) return;
       const dy = startY - e.changedTouches[0].clientY;
       if (Math.abs(dy) < 35) return;
+
+      if (canScrollWithin(e.target, dy)) return;
 
       isLockedRef.current = true;
       setTimeout(() => {

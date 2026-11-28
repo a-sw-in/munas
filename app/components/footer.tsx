@@ -10,7 +10,7 @@ import Image from "next/image";
  */
 function DesktopFooter() {
   return (
-    <div className="hidden md:flex relative w-full min-h-screen bg-black text-white flex-col justify-between overflow-hidden select-none">
+    <div className="hidden lg:flex relative w-full min-h-[100svh] bg-black text-white flex-col justify-between overflow-hidden select-none">
       {/* ── CENTER BACKGROUND PORTRAIT (foot.png) ── */}
       <div className="absolute inset-0 flex items-end justify-center pointer-events-none z-0 overflow-hidden">
         {/* Atmospheric Red Halo Glow behind head/shoulders */}
@@ -23,14 +23,14 @@ function DesktopFooter() {
         />
 
         {/* Portrait container firmly resting at the bottom */}
-        <div className="relative w-full max-w-[1340px] h-[91vh] flex items-end justify-center">
+        <div className="relative w-full max-w-[1340px] h-[91svh] flex items-end justify-center">
           <Image
             src="/assets/foot.png"
             alt="Portrait"
             fill
             priority
             sizes="1340px"
-            className="object-contain object-bottom"
+            className="object-cover object-bottom"
           />
 
           {/* Seamless zero-edge blend on top, left and right — bottom rests solid */}
@@ -48,7 +48,7 @@ function DesktopFooter() {
       </div>
 
       {/* ── TOP NAVIGATION HEADER ── */}
-      <header className="relative z-20 w-full bg-black flex items-center justify-between px-10 md:px-14 lg:px-16 pt-7 md:pt-9 pb-2">
+      <header className="relative z-20 w-full bg-black flex items-center justify-between px-6 sm:px-10 lg:px-16 pt-7 md:pt-9 pb-2">
         {/* Left: Brand / Logo */}
         <div className="flex items-center gap-2.5">
           <span className="text-xs font-semibold tracking-[0.25em] text-white/90 uppercase font-mono">
@@ -57,7 +57,7 @@ function DesktopFooter() {
         </div>
 
         {/* Right: Desktop Navigation Links */}
-        <nav className="flex items-center gap-9 lg:gap-14 text-[11px] font-medium tracking-[0.22em] text-white/70 uppercase">
+        <nav className="flex items-center gap-5 xl:gap-9 text-[10px] xl:text-[11px] font-medium tracking-[0.18em] text-white/70 uppercase">
           <a
             href="https://instagram.com"
             target="_blank"
@@ -157,12 +157,12 @@ function DesktopFooter() {
  */
 function MobileFooter() {
   return (
-    <div className="flex md:hidden relative w-full min-h-screen bg-black text-white flex-col justify-between overflow-hidden select-none">
+    <div className="flex lg:hidden relative w-full min-h-[100svh] bg-black text-white flex-col justify-between overflow-hidden select-none">
       {/* ── Mobile Background Portrait (foot.png) ── */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-0 overflow-hidden">
         {/* Mobile Atmospheric Red Halo Glow — Centered behind portrait */}
         <div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] h-[380px] rounded-full blur-[85px] pointer-events-none opacity-75"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(92vw,380px)] h-[min(92vw,380px)] rounded-full blur-[85px] pointer-events-none opacity-75"
           style={{
             background:
               "radial-gradient(circle, rgba(220, 38, 38, 0.85) 0%, rgba(185, 28, 28, 0.45) 45%, transparent 72%)",
@@ -170,14 +170,14 @@ function MobileFooter() {
         />
 
         {/* Mobile Portrait Container — Large & Centered */}
-        <div className="relative w-full h-[65vh] flex items-center justify-center">
+        <div className="relative w-full h-[min(70svh,38rem)] flex items-center justify-center">
           <Image
             src="/assets/foot.png"
             alt="Portrait"
             fill
             priority
             sizes="100vw"
-            className="object-cover object-center scale-105"
+            className="object-contain object-center scale-105"
           />
 
           {/* Seamless zero-edge blend on top, bottom, and sides */}
@@ -195,22 +195,22 @@ function MobileFooter() {
       </div>
 
       {/* ── Mobile Top Header ── */}
-      <header className="relative z-20 w-full bg-black/75 backdrop-blur-md flex items-center justify-between px-5 pt-5 pb-3">
-        <div className="flex items-center gap-2">
-          <span className="text-[10px] font-semibold tracking-[0.2em] text-white/90 uppercase font-mono">
+      <header className="relative z-20 w-full bg-black/75 backdrop-blur-md flex items-center justify-center px-4 pt-5 pb-3">
+        <div className="flex w-full items-center justify-center">
+          <span className="max-w-full text-center text-[clamp(0.5rem,2.5vw,0.625rem)] font-semibold tracking-[0.14em] leading-relaxed text-white/90 uppercase font-mono">
             MUNAS MK &middot; MODEL &amp; VISUAL DIRECTOR
           </span>
         </div>
       </header>
 
       {/* ── Mobile Main Hero Body ── */}
-      <div className="relative z-10 w-full flex-1 flex flex-col justify-between px-5 pt-2 pb-6 pointer-events-none">
+      <div className="relative z-10 w-full flex-1 flex flex-col justify-between px-4 sm:px-6 pt-2 pb-6 pointer-events-none">
         {/* Mobile Top Section: Title & Editorial Headline */}
         <div className="w-full flex flex-col gap-2 pt-1">
           {/* Mobile Metallic Gradient Title */}
           <div className="pointer-events-auto">
             <h1
-              className="text-[clamp(2.8rem,11.5vw,4.2rem)] font-black leading-[0.88] tracking-[-0.04em] uppercase select-none"
+              className="text-[clamp(2.4rem,11.5vw,4.2rem)] font-black leading-[0.88] tracking-[-0.04em] uppercase select-none"
               style={{
                 fontFamily:
                   "'Syne', 'Impact', 'Bebas Neue', -apple-system, BlinkMacSystemFont, sans-serif",
@@ -244,7 +244,7 @@ function MobileFooter() {
         {/* Mobile Bottom Section: Nav Links & Descriptor */}
         <div className="w-full flex flex-col items-start gap-3.5 pb-2 pointer-events-auto">
           {/* Mobile Dedicated Navigation Links */}
-          <nav className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-medium tracking-[0.2em] text-white/80 uppercase pt-1">
+          <nav className="grid w-full max-w-[20rem] grid-cols-2 gap-x-4 gap-y-3 text-[10px] font-medium tracking-[0.15em] text-white/80 uppercase pt-1">
             <a
               href="https://instagram.com"
               target="_blank"
@@ -253,14 +253,12 @@ function MobileFooter() {
             >
               INSTAGRAM
             </a>
-            <span className="text-white/20">&middot;</span>
             <a
               href="#about"
               className="hover:text-red-500 active:text-red-500 transition-colors"
             >
               ACID RECORD
             </a>
-            <span className="text-white/20">&middot;</span>
             <a
               href="https://pinterest.com"
               target="_blank"
@@ -269,7 +267,6 @@ function MobileFooter() {
             >
               PINTEREST
             </a>
-            <span className="text-white/20">&middot;</span>
             <a
               href="https://youtube.com"
               target="_blank"
@@ -282,7 +279,7 @@ function MobileFooter() {
 
           {/* Mobile Bottom Descriptor */}
           <div>
-            <p className="text-[9px] uppercase text-white/55 font-light tracking-[0.18em] font-mono">
+            <p className="max-w-[20rem] text-[clamp(0.45rem,2.2vw,0.5625rem)] uppercase text-white/55 font-light tracking-[0.12em] leading-relaxed font-mono">
               TURNING CREATIVE IDEAS INTO INTERACTIVE FRAMES
             </p>
           </div>
@@ -300,7 +297,7 @@ function MobileFooter() {
  */
 export default function Footer() {
   return (
-    <footer className="relative w-full min-h-screen bg-black overflow-hidden">
+    <footer className="relative w-full min-h-[100svh] bg-black overflow-hidden">
       {/* Laptop / PC Layout */}
       <DesktopFooter />
 
