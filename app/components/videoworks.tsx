@@ -566,7 +566,7 @@ export default function VideoWorks({
       <div
         className="absolute z-30 transition-all duration-300 pointer-events-auto"
         style={{
-          top: "calc(env(safe-area-inset-top, 0px) + 1.25rem)",
+          top: "calc(env(safe-area-inset-top, 0px) + 3rem)",
           right: "calc(env(safe-area-inset-right, 0px) + 1.25rem)",
           opacity: isZoomed ? 0 : Math.max(0, 1 - footerProgress * 2.5),
           pointerEvents: isZoomed || footerProgress > 0.05 ? "none" : "auto",
