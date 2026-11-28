@@ -48,7 +48,7 @@ function DesktopFooter() {
       </div>
 
       {/* ── TOP NAVIGATION HEADER ── */}
-      <header className="relative z-20 w-full bg-black flex items-center justify-between px-6 sm:px-10 lg:px-16 pt-7 md:pt-9 pb-2">
+      <header className="relative z-20 h-[10vh] w-full bg-black flex items-center justify-between px-6 sm:px-10 lg:px-16 pt-7 md:pt-9 pb-2">
         {/* Left: Brand / Logo */}
         <div className="flex items-center gap-2.5">
           <span className="text-xs font-semibold tracking-[0.25em] text-white/90 uppercase font-mono">
