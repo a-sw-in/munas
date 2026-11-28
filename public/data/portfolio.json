@@ -11,16 +11,16 @@
     }, 
     {
       "id": "3",
-      "title": "Poster",
-      "subtitle": "A cinematic glimpse of nature",
-      "image": "/assets/post2.jpeg",
+      "title": "Model Photography",
+      "subtitle": "A Moment Wrapped in Bloom",
+      "image": "/assets/model.jpeg",
       "liveUrl": ""
     },
     {
       "id": "4",
-      "title": "Model Photography",
-      "subtitle": "A Moment Wrapped in Bloom",
-      "image": "/assets/model.jpeg",
+      "title": "Poster",
+      "subtitle": "A cinematic glimpse of nature",
+      "image": "/assets/post2.jpeg",
       "liveUrl": ""
     },
     {
