@@ -79,6 +79,29 @@ export default function VideoWorks({
   const [progress, setProgress] = useState(0);
   const [videoTime, setVideoTime] = useState("00:00");
   const [isCardHovered, setIsCardHovered] = useState(false);
+  const miniControlsTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const hideMiniControls = useCallback(() => {
+    if (miniControlsTimerRef.current) {
+      clearTimeout(miniControlsTimerRef.current);
+      miniControlsTimerRef.current = null;
+    }
+    setIsCardHovered(false);
+  }, []);
+
+  const showMiniControls = useCallback(() => {
+    setIsCardHovered(true);
+    if (miniControlsTimerRef.current) {
+      clearTimeout(miniControlsTimerRef.current);
+      miniControlsTimerRef.current = null;
+    }
+    if (isMobileViewport) {
+      miniControlsTimerRef.current = setTimeout(() => {
+        setIsCardHovered(false);
+        miniControlsTimerRef.current = null;
+      }, 3000);
+    }
+  }, [isMobileViewport]);
 
   // ── Footer Split-Reveal Expansion States (Center Slit Window) ──
   const [footerProgress, setFooterProgress] = useState(0);
@@ -130,12 +153,33 @@ export default function VideoWorks({
 
   useEffect(
     () => () => {
+      if (miniControlsTimerRef.current) {
+        clearTimeout(miniControlsTimerRef.current);
+      }
       if (mobileControlsTimerRef.current) {
         clearTimeout(mobileControlsTimerRef.current);
       }
     },
     []
   );
+
+  useEffect(() => {
+    if (!isMobileViewport || !isCardHovered || isZoomed) return;
+
+    const hideControlsWhenOutside = (event: PointerEvent) => {
+      if (
+        event.target instanceof Node &&
+        activeCardRef.current?.contains(event.target)
+      ) {
+        return;
+      }
+      hideMiniControls();
+    };
+
+    document.addEventListener("pointerdown", hideControlsWhenOutside);
+    return () =>
+      document.removeEventListener("pointerdown", hideControlsWhenOutside);
+  }, [hideMiniControls, isCardHovered, isMobileViewport, isZoomed]);
 
   const updateVideoAspectRatio = useCallback(
     (projectId: string, video: HTMLVideoElement) => {
@@ -245,6 +289,10 @@ export default function VideoWorks({
     const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
     const duration = isMobile ? 260 : 500;
 
+    if (miniControlsTimerRef.current) {
+      clearTimeout(miniControlsTimerRef.current);
+      miniControlsTimerRef.current = null;
+    }
     setActiveIndex(targetIndex);
     setIsCardHovered(false);
     targetFooterProgress.current = 0;
@@ -671,6 +719,8 @@ export default function VideoWorks({
                 onClick={() => {
                   if (!isActive) {
                     goToProject(index);
+                  } else if (isMobileViewport) {
+                    showMiniControls();
                   } else if (typeof window !== "undefined" && window.innerWidth >= 768) {
                     openZoom();
                   }
@@ -775,6 +825,7 @@ export default function VideoWorks({
                     <div
                       onClick={(e) => {
                         e.stopPropagation();
+                        showMiniControls();
                         if (videoRef.current) {
                           if (isPlaying) {
                             videoRef.current.pause();

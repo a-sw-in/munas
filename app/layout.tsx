@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Portofolio - Yuko Pradana | Graphic Design & Social Media Management",
-  description: "Graphic Design & Social Media Management Portfolio Presentation",
+  title: "Portofolio - Munaz M K | Model & Visual Director",
+  description: "Portofolio of Munaz M K, a model and visual director specializing in branding, cinematography, video editing, visual identity, and creative production. Explore distinctive visual narratives and fashion-oriented projects.",
 };
 
 export default function RootLayout({
