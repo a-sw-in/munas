@@ -162,9 +162,10 @@ export default function Video({
           className="text-white/55 text-[13px] leading-[1.5] max-w-[400px]"
           style={{ paddingTop: "1rem", paddingBottom: "0.5rem" }}
         >
-          Menciptakan visual bergerak dengan kedalaman sinematik dan narasi visual
-          yang kuat. Dari perencanaan konsep, sinematografi, hingga penyuntingan akhir,
-          setiap frame dirancang untuk menyampaikan emosi dan pesan secara mendalam.
+          An independent creative production house driven by ideas, aesthetics and unconventional thinking.
+          Transforming ideas into distinctive visual experiences. From building unique brand identities and 
+          crafting creative campaigns to producing unconventional films, promotional content and experimental
+           visuals, every project takes a different creative direction
         </p>
 
         {/* 2-col grid */}
@@ -173,10 +174,14 @@ export default function Video({
           style={{ paddingTop: "clamp(0.5rem, 0.5vw, 1rem)", paddingBottom: "0rem" }}
         >
           <div>
-            <h3 className="text-white font-bold text-sm">Fokus &amp; Peran :</h3>
+            <h3 className="text-white font-bold text-sm">Services :</h3>
             <div className="text-white/55 text-[12px] leading-relaxed space-y-2">
               <div>
-                <p>Visual Framing &amp; Lighting</p>
+                <p>• Branding</p>
+                <p>• Creative Campaigns</p>
+                <p>• Promotions</p>
+                <p>• Creative Direction</p>
+
               </div>
             </div>
           </div>
@@ -280,18 +285,27 @@ export default function Video({
 
           {/* Description */}
           <p className="text-white/60 text-[12px] leading-relaxed mb-5">
-            Menciptakan visual bergerak dengan kedalaman sinematik dan narasi
-            visual yang kuat. Dari perencanaan konsep, sinematografi, hingga
-            penyuntingan akhir, setiap frame dirancang untuk menyampaikan
-            emosi dan pesan secara mendalam.
+          An independent creative production house driven by ideas, aesthetics and unconventional thinking.
+          Transforming ideas into distinctive visual experiences. From building unique brand identities and 
+          crafting creative campaigns to producing unconventional films, promotional content and experimental
+           visuals, every project takes a different creative direction
           </p>
 
           {/* 2-col grid */}
           <div className="grid grid-cols-2 gap-x-4 gap-y-3 mb-6">
             <div>
-              <h3 className="text-white font-bold text-xs mb-1">Fokus &amp; Peran :</h3>
+              <h3 className="text-white font-bold text-xs mb-1">Services :</h3>
               <p className="text-white/55 text-[11px] leading-snug">
-                Visual Framing &amp; Lighting
+                • Branding
+              </p>
+              <p className="text-white/55 text-[11px] leading-snug">
+                • Creative Campaigns
+              </p>
+              <p className="text-white/55 text-[11px] leading-snug">
+                • Promotions
+              </p>
+              <p className="text-white/55 text-[11px] leading-snug">
+                • Creative Direction
               </p>
             </div>
             <div>

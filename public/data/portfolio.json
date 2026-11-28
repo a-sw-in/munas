@@ -1,18 +1,26 @@
 {
   "introVideoSrc": "/assets/video.mp4",
   "imageProjects": [
+   
     {
-      "id": "1",
-      "title": "Shades",
+      "id": "2",
+      "title": "Brand Photography",
+      "subtitle": "Meet the Golden Glow",
+      "image": "/assets/POST CREDIT V4MPS.jpg",
+      "liveUrl": ""
+    }, 
+    {
+      "id": "3",
+      "title": "Poster",
       "subtitle": "A cinematic glimpse of nature",
-      "image": "/assets/Shades.jpg",
+      "image": "/assets/post2.jpeg",
       "liveUrl": ""
     },
     {
-      "id": "2",
-      "title": "POST CREDIT V4MPS",
+      "id": "4",
+      "title": "Posters",
       "subtitle": "Between the shadows of golden light",
-      "image": "/assets/POST CREDIT V4MPS.jpg",
+      "image": "/assets/post1.jpeg",
       "liveUrl": ""
     },
     {
@@ -43,7 +51,7 @@
       "camera": "",
       "client": "",
       "synopsis": "Building brand personalities through cinematic visuals, typography, motion graphics and distinctive editing. Turning brand identities into visual experiences that leave an impression.",
-      "poster": "/projects/Photographer Portfolio.png",
+      "poster": "/assets/banner.jpeg",
       "source": "/assets/video.mp4",
       "tags": ["color grading"]
     },
@@ -58,7 +66,7 @@
       "camera": "",
       "client": "",
       "synopsis": "Nostalgic travel storytelling with vintage tones, analog textures, dreamy landscapes and authentic moments. Creating a timeless indie-film experience through visuals.",
-      "poster": "/projects/Photographer Portfolio.png",
+      "poster": "/assets/banner.jpeg",
       "source": "/assets/IMG_2498.mp4",
       "tags": ["color grading","retro films"]
     },
@@ -73,7 +81,7 @@
       "camera": "",
       "client": "",
       "synopsis": "Turning conversations and ideas into engaging content through clean cuts, animated captions, motion graphics, icons and dynamic visual elements that keep viewers hooked.",
-      "poster": "/projects/Photographer Portfolio.png",
+      "poster": "/assets/banner.jpeg",
       "source": "/assets/IMG_8244.mp4",
       "tags": ["color grading","retro films","promotional content"]
     },
@@ -88,8 +96,23 @@
       "camera": "",
       "client": "",
       "synopsis": "Every frame tells a story. Every transition creates a feeling. Every color sets a mood.",
-      "poster": "/projects/Photographer Portfolio.png",
+      "poster": "/assets/banner.jpeg",
       "source": "/assets/video2.mp4",
+      "tags": ["color grading","retro films","promotional content"]
+    },
+     {
+      "id": "5",
+      "title": "Echoes",
+      "category": "Concert",
+      "role": "Editor",
+      "duration": "00:22",
+      "year": "2026",
+      "aspect": "",
+      "camera": "",
+      "client": "",
+      "synopsis": "A recap of the concert featuring live performances, crowd energy, stage visuals, lighting, and some of the best moments from the event.",
+      "poster": "/assets/banner.jpeg",
+      "source": "/assets/video3.mp4",
       "tags": ["color grading","retro films","promotional content"]
     }
   ]
