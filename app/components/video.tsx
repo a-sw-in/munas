@@ -188,10 +188,10 @@ export default function Video({
 
           <div className="flex flex-col gap-5">
             <div>
-              <h3 className="text-white font-bold text-sm">Produksi :</h3>
+              <h3 className="text-white font-bold text-sm">Contact :</h3>
               <div className="text-white/55 text-[12px] leading-relaxed space-y-2">
                 <div>
-                  <p>Social Media Reels &amp; Ads</p>
+                  <p>theacidrecord@gmail.com</p>
                 </div>
               </div>
             </div>

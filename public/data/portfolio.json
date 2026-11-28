@@ -1,7 +1,13 @@
 {
   "introVideoSrc": "/assets/video.mp4",
   "imageProjects": [
-   
+   {
+      "id": "1",
+      "title": "Natural Photography",
+      "subtitle": "Natural Whispers",
+      "image": "/assets/nature.jpeg",
+      "liveUrl": ""
+    }, 
     {
       "id": "2",
       "title": "Brand Photography",

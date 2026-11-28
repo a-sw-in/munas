@@ -4,6 +4,9 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Portofolio - Munaz M K | Model & Visual Director",
   description: "Portofolio of Munaz M K, a model and visual director specializing in branding, cinematography, video editing, visual identity, and creative production. Explore distinctive visual narratives and fashion-oriented projects.",
+  icons: {
+    icon: "/assets/banner.jpeg",
+  },
 };
 
 export default function RootLayout({

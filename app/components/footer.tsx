@@ -65,7 +65,7 @@ function DesktopFooter() {
         {/* Right: Desktop Navigation Links */}
         <nav className="flex items-center gap-5 xl:gap-9 text-[10px] xl:text-[11px] font-medium tracking-[0.18em] text-white/70 uppercase">
           <a
-            href="https://instagram.com"
+            href="https://instagram.com/munaz.mk"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-white transition-colors duration-200"
@@ -73,26 +73,26 @@ function DesktopFooter() {
             INSTAGRAM
           </a>
           <a
-            href="#about"
+            href="https://instagram.com/acid.record"
             className="hover:text-white transition-colors duration-200"
           >
             ACID RECORD
           </a>
           <a
-            href="https://pinterest.com"
+            href="https://www.linkedin.com/in/munas-m-k-804060339/"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-white transition-colors duration-200"
           >
-            PINTEREST
+            LinkedIN
           </a>
           <a
-            href="https://youtube.com"
+            href="https://mail.google.com/mail/u/0/?fs=1&to=theacidrecord@gmail.com&su=&body=&tf=cm"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-white transition-colors duration-200"
           >
-            YOUTUBE
+            EMAIL
           </a>
         </nav>
       </header>
