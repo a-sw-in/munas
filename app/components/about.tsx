@@ -75,7 +75,7 @@ export default function About({
         {/* munas.png — greyscale */}
         <Image
           src="/assets/munas.png"
-          alt="Munas M K"
+          alt="Munaz M K"
           fill
           sizes="45vw"
           className="object-cover object-center z-10 grayscale"
@@ -197,7 +197,7 @@ Professional pursuits also extend to fashion and modelling, with an emphasis on 
 
           <Image
             src="/assets/munas.png"
-            alt="Munas M K"
+            alt="Munaz M K"
             fill
             sizes="(max-width: 1023px) 100vw, 45vw"
             className="object-cover object-[50%_15%] z-10 grayscale"
