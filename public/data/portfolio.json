@@ -127,6 +127,21 @@
       "poster": "/assets/banner.jpeg",
       "source": "/assets/video3.mp4",
       "tags": ["color grading","retro films","promotional content"]
-    }
+    },     
+    {
+      "id": "6",
+      "title": "Apparel Promos and Edits",
+      "category": "Promotional Content",
+      "role": "Editor",
+      "duration": "00:22",
+      "year": "2026",
+      "aspect": "",
+      "camera": "",
+      "client": "",
+      "synopsis": "Creative video content focused on clothing, styling, and brand presentation. Combining dynamic visuals, refined editing, and distinctive aesthetics to showcase collections and create engaging brand experiences..",
+      "poster": "/assets/banner.jpeg",
+      "source": "/assets/IMG_8244.mp4",
+      "tags": ["color grading","retro films","promotional content"]
+    },
   ]
 }
