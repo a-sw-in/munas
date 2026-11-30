@@ -309,9 +309,9 @@ export default function Video({
               </p>
             </div>
             <div>
-              <h3 className="text-white font-bold text-xs mb-1">Produksi :</h3>
+              <h3 className="text-white font-bold text-xs mb-1">Contact :</h3>
               <p className="text-white/55 text-[11px] leading-snug">
-                Social Media Reels &amp; Ads
+                theacidrecord@gmail.com
               </p>
             </div>
           </div>
